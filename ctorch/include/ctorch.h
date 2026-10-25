@@ -123,4 +123,11 @@ float ct_gradcheck(CTGradFn f, CTTensor** inputs, size_t n, float eps);
 CTTensor* ct_tensor_cross_entropy(const CTTensor* logits, const CTTensor* targets);
 void ct_backward_cross_entropy(CTNode* node, const CTTensor* grad_out, CTTensor** grads_in);
 
+void ct_manual_seed(uint64_t seed);
+float ct_rand_uniform(void); // [0, 1)
+float ct_rand_normal(void);
+CTTensor* ct_tensor_rand(size_t ndim, const size_t* shape);
+CTTensor* ct_tensor_randn(size_t ndim, const size_t* shape);
+CTTensor* ct_tensor_he_init(size_t fan_in, size_t fan_out);
+
 #endif
