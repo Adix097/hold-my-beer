@@ -120,4 +120,7 @@ void ct_backward_matmul(CTNode* node, const CTTensor* grad_out, CTTensor** grads
 typedef CTTensor* (*CTGradFn)(CTTensor* const* inputs);
 float ct_gradcheck(CTGradFn f, CTTensor** inputs, size_t n, float eps);
 
+CTTensor* ct_tensor_cross_entropy(const CTTensor* logits, const CTTensor* targets);
+void ct_backward_cross_entropy(CTNode* node, const CTTensor* grad_out, CTTensor** grads_in);
+
 #endif
