@@ -1,11 +1,12 @@
 CC = gcc
 CFLAGS = -std=c11 -Wall -Wextra -Wpedantic -g -O0 -fsanitize=address,undefined -Iinclude
-SRC = $(wildcard src/*.c)
+SRC = $(shell find src -type f -name '*.c' | sort)
+HEADERS = $(shell find include -type f -name '*.h' | sort)
 TESTS = $(patsubst tests/%.c,build/%, $(wildcard tests/*.c))
 TEST ?=
 RUN_TESTS = $(if $(TEST),build/$(TEST),$(TESTS))
 
-build/%: tests/%.c $(SRC) include/ctorch.h
+build/%: tests/%.c $(SRC) $(HEADERS)
 	@mkdir -p build
 	$(CC) $(CFLAGS) $(SRC) $< -o $@ -lm
 
