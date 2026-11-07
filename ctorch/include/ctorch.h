@@ -130,4 +130,14 @@ CTTensor* ct_tensor_rand(size_t ndim, const size_t* shape);
 CTTensor* ct_tensor_randn(size_t ndim, const size_t* shape);
 CTTensor* ct_tensor_he_init(size_t fan_in, size_t fan_out);
 
+typedef struct CTLinear {
+    CTTensor* weight;
+    CTTensor* bias;
+} CTLinear;
+
+CTLinear* ct_linear_new(size_t in_features, size_t out_features);
+CTTensor* ct_linear_forward(const CTLinear* layer, const CTTensor* x);
+size_t ct_linear_params(CTLinear* layer, CTTensor** out); /* writes 2 pointers, returns 2 */
+void ct_linear_free(CTLinear* layer);
+
 #endif
