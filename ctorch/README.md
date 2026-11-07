@@ -7,14 +7,11 @@ A small C tensor and automatic differentiation library.
 The public API is split into focused headers under `include/ctorch/`, while
 implementations live in matching folders under `src/`:
 
-- `core/` - storage and shared definitions
-- `tensor/` - tensor allocation, indexing, and views
-- `ops/` - tensor operations and reductions
+- `core/` - storage, tensor allocation, indexing, and views
+- `ops/` - elementwise operations, reductions, matrix multiplication, and loss functions
 - `autograd/` - computation graphs and backward passes
-- `random/` - random number generation and initialization
-- `loss/` - loss functions
-- `gradcheck/` - numerical gradient checking
-- `nn/` - layers and sequential models
+- `nn/` - linear layers and sequential models
+- `util/` - random number generation, initialization, and gradient checking
 
 Include `ctorch.h` for the complete backwards-compatible API, or include an
 individual module header when only part of the library is needed.
