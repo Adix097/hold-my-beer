@@ -10,5 +10,6 @@
 #include "ctorch/loss.h"
 #include "ctorch/gradcheck.h"
 #include "ctorch/nn.h"
+#include "ctorch/optim.h"
 
 #endif
