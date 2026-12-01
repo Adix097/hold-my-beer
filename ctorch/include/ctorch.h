@@ -11,5 +11,6 @@
 #include "ctorch/gradcheck.h"
 #include "ctorch/nn.h"
 #include "ctorch/optim.h"
+#include "ctorch/mnist.h"
 
 #endif
