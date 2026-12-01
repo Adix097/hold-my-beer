@@ -1,0 +1,25 @@
+# machine
+CPU(s):                                  16
+Model name:                              AMD Ryzen 7 7730U with Radeon Graphics
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+CPU(s) scaling MHz:                      72%
+gcc: gcc (Debian 14.2.0-19) 14.2.0
+torch: 2.15.0+cpu
+os: Linux 6.12.118+deb13-amd64 x86_64
+
+ctorch run 1: RESULT train_s=4.212 acc=97.50 rss_kb=n/a
+ctorch run 2: RESULT train_s=4.228 acc=97.50 rss_kb=n/a
+ctorch run 3: RESULT train_s=4.218 acc=97.50 rss_kb=n/a
+ctorch run 4: RESULT train_s=4.171 acc=97.50 rss_kb=n/a
+ctorch run 5: RESULT train_s=4.183 acc=97.50 rss_kb=n/a
+torch-1t run 1: RESULT train_s=3.695 acc=97.44 rss_kb=n/a
+torch-1t run 2: RESULT train_s=3.725 acc=97.44 rss_kb=n/a
+torch-1t run 3: RESULT train_s=3.729 acc=97.44 rss_kb=n/a
+torch-1t run 4: RESULT train_s=3.724 acc=97.44 rss_kb=n/a
+torch-1t run 5: RESULT train_s=3.778 acc=97.44 rss_kb=n/a
+torch-16t run 1: RESULT train_s=3.210 acc=97.43 rss_kb=n/a
+torch-16t run 2: RESULT train_s=3.074 acc=97.43 rss_kb=n/a
+torch-16t run 3: RESULT train_s=7.357 acc=97.43 rss_kb=n/a
+torch-16t run 4: RESULT train_s=4.432 acc=97.43 rss_kb=n/a
+torch-16t run 5: RESULT train_s=3.870 acc=97.43 rss_kb=n/a

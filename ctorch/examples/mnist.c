@@ -60,6 +60,8 @@ int main(void) {
 
     printf("untrained test accuracy: %.2f%% (expect ~10%%)\n", 100.0f * evaluate(model, test));
 
+    double total_train = 0;
+    float acc = 0;
     for (int epoch = 1; epoch <= EPOCHS; epoch++) {
         double t0 = now_sec();
         ct_shuffle_indices(idx, train->n);
@@ -79,8 +81,12 @@ int main(void) {
             ct_tensor_free(logits);
             ct_tensor_free(loss);
         }
-        printf("epoch %d: avg loss %.4f, test accuracy %.2f%%, %.1fs\n", epoch, loss_sum / (double)batches, 100.0f * evaluate(model, test), now_sec() - t0);
+        double train_s = now_sec() - t0;
+        total_train += train_s;
+        acc = evaluate(model, test);
+        printf("epoch %d: avg loss %.4f, test accuracy %.2f%%, train %.3fs\n", epoch, loss_sum / (double)batches, 100.0f * acc, train_s);
     }
+    printf("RESULT train_s=%.3f acc=%.2f\n", total_train, 100.0f * acc);
 
     ct_save_params("mnist.ctw", params, np);
     printf("saved weights to mnist.ctw\n");
