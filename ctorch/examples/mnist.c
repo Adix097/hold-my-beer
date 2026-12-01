@@ -82,6 +82,9 @@ int main(void) {
         printf("epoch %d: avg loss %.4f, test accuracy %.2f%%, %.1fs\n", epoch, loss_sum / (double)batches, 100.0f * evaluate(model, test), now_sec() - t0);
     }
 
+    ct_save_params("mnist.ctw", params, np);
+    printf("saved weights to mnist.ctw\n");
+
     free(idx);
     ct_adam_free(opt);
     ct_sequential_free(model);
