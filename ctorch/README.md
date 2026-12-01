@@ -28,6 +28,12 @@ Run one test:
 make test TEST=test_name
 ```
 
+Run the XOR example:
+
+```sh
+make xor
+```
+
 Clean build files:
 
 ```sh

@@ -16,6 +16,15 @@ test: $(RUN_TESTS)
 		$$t || exit 1; \
 	done
 
+build/examples/%: examples/%.c $(SRC) $(HEADERS)
+	@mkdir -p build/examples
+	$(CC) $(CFLAGS) $(SRC) $< -o $@ -lm
+
+xor: build/examples/xor
+	./build/examples/xor
+
+.PHONY: xor
+
 clean:
 	rm -rf build
 
