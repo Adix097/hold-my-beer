@@ -35,16 +35,20 @@ void ct_adam_step(CTAdam* opt) {
         size_t n = ct_tensor_numel(p);
         CT_CHECK(ct_tensor_numel(g) == n, "adam: grad shape mismatch");
 
-        float* pd = p->storage->data;
-        const float* gd = g->storage->data + g->offset;
-        float* m = opt->m[i];
-        float* v = opt->v[i];
+        float* restrict pd = p->storage->data;
+        const float* restrict gd = g->storage->data + g->offset;
+        float* restrict m = opt->m[i];
+        float* restrict v = opt->v[i];
+        const float b1 = opt->beta1, b2 = opt->beta2;
+        const float omb1 = 1.0f - b1, omb2 = 1.0f - b2;
+        const float step = opt->lr / c1, inv_c2 = 1.0f / c2, eps = opt->eps;
         for (size_t k = 0; k < n; k++) {
-            m[k] = opt->beta1 * m[k] + (1.0f - opt->beta1) * gd[k];
-            v[k] = opt->beta2 * v[k] + (1.0f - opt->beta2) * gd[k] * gd[k];
-            float mhat = m[k] / c1;
-            float vhat = v[k] / c2;
-            pd[k] -= opt->lr * mhat / (sqrtf(vhat) + opt->eps);
+            float gk = gd[k];
+            float mk = b1 * m[k] + omb1 * gk;
+            float vk = b2 * v[k] + omb2 * gk * gk;
+            m[k] = mk;
+            v[k] = vk;
+            pd[k] -= step * mk / (sqrtf(vk * inv_c2) + eps);
         }
         ct_tensor_free(g);
     }
