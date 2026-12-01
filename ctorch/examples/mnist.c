@@ -1,8 +1,9 @@
-#include "ctorch.h"
-#include <time.h>
-
 #define BATCH 64
 #define EPOCHS 5
+#define _POSIX_C_SOURCE 200809L
+
+#include "ctorch.h"
+#include <time.h>
 
 static double now_sec(void) {
     struct timespec ts;
