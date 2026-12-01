@@ -12,5 +12,6 @@
 #include "ctorch/nn.h"
 #include "ctorch/optim.h"
 #include "ctorch/mnist.h"
+#include "ctorch/serialize.h"
 
 #endif
