@@ -16,16 +16,19 @@ test: $(RUN_TESTS)
 		$$t || exit 1; \
 	done
 
+EXAMPLES = $(patsubst examples/%.c,build/examples/%,$(wildcard examples/*.c))
+
 build/examples/%: examples/%.c $(SRC) $(HEADERS)
 	@mkdir -p build/examples
 	$(CC) $(CFLAGS) $(SRC) $< -o $@ -lm
 
-xor: build/examples/xor
-	./build/examples/xor
+example: build/examples/$(EXAMPLE)
+	./build/examples/$(EXAMPLE)
 
-.PHONY: xor
+examples: $(EXAMPLES)
+	@for e in $(EXAMPLES); do echo "== $$e =="; ./$$e || exit 1; done
 
 clean:
 	rm -rf build
 
-.PHONY: test clean
+.PHONY: test clean example examples
