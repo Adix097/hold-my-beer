@@ -1,7 +1,7 @@
 #include "ctorch.h"
 
 int main(void) {
-    ct_manual_seed(0);
+    ct_manual_seed(1);
 
     CTSequential* model = ct_sequential_new();
     ct_sequential_add_linear(model, 2, 8);
